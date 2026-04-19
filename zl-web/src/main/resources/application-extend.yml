@@ -1,22 +1,48 @@
 spring:
-
-  #SpringAI配置
   ai:
-    openai:
-      base-url: ${spring.ai.openai.base-url}
+    dashscope:
       api-key: ${spring.ai.openai.api-key}
       chat:
-        options:
-          model: qwen-max-latest
-      embedding:
-        options:
-          model: text-embedding-v3
-          dimensions: 1024
+        opentions:
+          model: qwen-max
+    #    ollama:
+    #      base-url: http://localhost:11434
+    #      chat:
+    #        model: gemma3:1b
     vectorstore:
-      redis:
-        initialize-schema: true
-        index: 0
-        prefix: "doc:" # 向量库key前缀
+      pgvector:
+        index-type: HNSW
+        dimensions: 1536 #向量维度
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+    mcp:
+      client:
+        sse:
+          connections:
+            server1:
+              url: http://localhost:8127
+  #        stdio:
+  #          servers-configuration: classpath:mcp-servers.json
+  #        stdio:
+  #          servers-configuration: classpath:mcp-servers.json
+
+
+  #  ai:
+#    openai:
+#      base-url: ${spring.ai.openai.base-url}
+#      api-key: ${spring.ai.openai.api-key}
+#      chat:
+#        options:
+#          model: qwen-max-latest
+#      embedding:
+#        options:
+#          model: text-embedding-v3
+#          dimensions: 1024
+#    vectorstore:
+#      redis:
+#        initialize-schema: true
+#        index: 0
+#        prefix: "doc:" # 向量库key前缀
 
   #RabbitMQ配置
   rabbitmq:
