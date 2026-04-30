@@ -125,7 +125,10 @@
 <!--            <artifactId>spring-boot-starter-test</artifactId>-->
 <!--            <scope>test</scope>-->
 <!--        </dependency>-->
-
+        <dependency>
+            <groupId>com.zl</groupId>
+            <artifactId>zl-framework</artifactId>
+        </dependency>
 
     </dependencies>
 
