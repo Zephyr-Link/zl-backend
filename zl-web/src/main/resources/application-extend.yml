@@ -9,18 +9,21 @@ spring:
     #      base-url: http://localhost:11434
     #      chat:
     #        model: gemma3:1b
-    vectorstore:
-      pgvector:
-        index-type: HNSW
-        dimensions: 1536 #向量维度
-        distance-type: COSINE_DISTANCE
-        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+#    vectorstore:
+#      enabled: false
+#      pgvector:
+#        index-type: HNSW
+#        dimensions: 1536 #向量维度
+#        distance-type: COSINE_DISTANCE
+#        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
     mcp:
       client:
-        sse:
-          connections:
-            server1:
-              url: http://localhost:8127
+        enabled: false
+#        sse:
+#          connections:
+#            server1:
+#              url: http://localhost:8127
+
   #        stdio:
   #          servers-configuration: classpath:mcp-servers.json
   #        stdio:

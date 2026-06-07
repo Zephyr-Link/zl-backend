@@ -45,7 +45,6 @@ knife4j:
   enable: true
 
 
-
 # Mybatis配置
 mybatis:
   mapper-locations: classpath*:mapper/**/*.xml
