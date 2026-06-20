@@ -75,16 +75,22 @@ public class RedisConfig {
      */
     private String limitScriptText() {
         return "local key = KEYS[1]\n" +
-                "local count = tonumber(ARGV[1])\n" +
-                "local time = tonumber(ARGV[2])\n" +
+                "local count = tonumber(ARGV[1])  -- 最大允许次数\n" +
+                "local time = tonumber(ARGV[2])   -- 窗口时长(秒)\n" +
+                "\n" +
                 "local current = redis.call('get', key);\n" +
+                "-- 情况1：计数器存在，且当前次数已经超限，直接返回当前值，拒绝访问\n" +
                 "if current and tonumber(current) > count then\n" +
                 "    return tonumber(current);\n" +
                 "end\n" +
+                "\n" +
+                "-- 情况2：计数器不存在 / 未超限，次数+1\n" +
                 "current = redis.call('incr', key)\n" +
+                "-- 第一次自增，给key设置过期时间，开启时间窗口\n" +
                 "if tonumber(current) == 1 then\n" +
                 "    redis.call('expire', key, time)\n" +
                 "end\n" +
+                "\n" +
                 "return tonumber(current);";
     }
 

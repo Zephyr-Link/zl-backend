@@ -6,9 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/**
+ /**
  * 数据模型分组实体类
- *
  * @author GuihaoLv
  * @date 2026-01-23
  */
