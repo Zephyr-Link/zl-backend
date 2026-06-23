@@ -221,22 +221,36 @@ public class MinIoFileServiceImpl implements CommonFileService {
      * @param fileName
      * @return
      */
+//    public String generatePresignedDownloadUrl(String fileName) {
+//        try {
+//            String safeFileName = sanitizeFileName(fileName);
+//            return client.getPresignedObjectUrl(
+//                    GetPresignedObjectUrlArgs.builder()
+//                            .method(Method.GET)
+//                            .bucket(minIoProperties.getBucketName())
+//                            .object(safeFileName)
+//                            .expiry(1, TimeUnit.HOURS) // 1小时有效
+//                            .build()
+//            );
+//        } catch (Exception e) {
+//            throw new RuntimeException("生成预签名URL失败", e);
+//        }
+//    }
     public String generatePresignedDownloadUrl(String fileName) {
         try {
-            String safeFileName = sanitizeFileName(fileName);
+            // 分层存储路径不能全局清洗剔除斜杠，直接原值传入
             return client.getPresignedObjectUrl(
                     GetPresignedObjectUrlArgs.builder()
                             .method(Method.GET)
                             .bucket(minIoProperties.getBucketName())
-                            .object(safeFileName)
-                            .expiry(1, TimeUnit.HOURS) // 1小时有效
+                            .object(fileName)
+                            .expiry(1, TimeUnit.HOURS)
                             .build()
             );
         } catch (Exception e) {
             throw new RuntimeException("生成预签名URL失败", e);
         }
     }
-
     // 文件名安全处理
     private String sanitizeFileName(String fileName) {
         // 过滤非法字符，防止路径遍历
@@ -343,7 +357,7 @@ public class MinIoFileServiceImpl implements CommonFileService {
 
 
 
-    /**
+     /**
      * 合并分块文件（优化版）
      * 核心逻辑：1. 有序构建分块列表 2. 合并文件 3. MD5校验 4. 清理分块
      * @param fileMd5 文件唯一标识（MD5）

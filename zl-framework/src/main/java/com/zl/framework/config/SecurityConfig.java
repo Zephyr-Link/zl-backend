@@ -67,10 +67,10 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         // 获取无需认证的接口路径列表
         List<String> ignoreUrl = securityConfigProperties.getIgnoreUrl();
-
         http
                 // 1. 配置安全匹配器，对所有请求生效
                 .securityMatcher("/**")
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 // 2. 添加JWT过滤器，置于UsernamePasswordAuthenticationFilter之前
                 // 作用：优先解析JWT令牌，完成用户认证
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)

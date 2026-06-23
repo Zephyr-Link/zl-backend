@@ -65,7 +65,7 @@ zl:
         - /web/logout
         - /web/email/send-code
         - /web/email/register
-#        - /web/**
+        - /web/**
         - /ws/**
         - /doc.html/**
         - /generator.html

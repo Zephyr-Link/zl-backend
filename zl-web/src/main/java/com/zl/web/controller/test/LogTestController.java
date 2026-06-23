@@ -20,6 +20,12 @@ import java.util.Map;
 @Tag(name = "日志测试接口", description = "用于测试不同级别的日志输出")
 public class LogTestController {
 
+
+    @GetMapping("/test/hello")
+    public String testConnect() {
+        return "后端连通成功，时间：" + System.currentTimeMillis();
+    }
+
     @GetMapping("/some-method")
     @Operation(summary = "基础日志测试")
     public void someMethod() {

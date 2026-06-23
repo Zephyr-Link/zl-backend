@@ -15,4 +15,5 @@ public class CorsConfig implements WebMvcConfigurer {
                 .allowCredentials(true)  // 允许携带 Cookie（如登录凭证）
                 .maxAge(3600);  // 预检请求缓存 1 小时（减少重复检查）
     }
+
 }
