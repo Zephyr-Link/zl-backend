@@ -36,3 +36,6 @@ zl-web/src/main/resources/application-dev.yml
 
 # 日志文件
 /logs/
+
+# Claude Code local settings
+.claude/settings.local.json
