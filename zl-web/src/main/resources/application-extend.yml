@@ -49,11 +49,11 @@ spring:
 
   #RabbitMQ配置
   rabbitmq:
-    host: 121.40.147.57
+    host: 127.0.0.1
     port: 5672
     virtual-host: /
-    username: lgh
-    password: 123456
+    username: your_username
+    password: your_password
     listener:
       simple:
         prefetch: 1

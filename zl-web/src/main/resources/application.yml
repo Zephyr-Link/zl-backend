@@ -8,30 +8,39 @@ spring:
     multipart:
       max-file-size: 10MB
       max-request-size: 100MB
-
   main:
     allow-circular-references: true
-  # 邮件配置
-  mail:
-    host: smtp.qq.com       # SMTP服务器地址（QQ邮箱的SMTP服务器）
-    port: 465               # SMTP端口（465是SSL加密端口，587是TLS端口）
-    username: 2128400361@qq.com  # 发件人邮箱
-    password: gisulmuwpywbfbeg   # 邮箱授权码（不是登录密码）
-    protocol: smtps         # 邮件协议（smtps是SSL加密的SMTP，smtp是普通协议）
-    properties:
-      mail.smtp.ssl.enable: false  # SSL开关（这里配置有问题，后面会说）
+  #数据库配置
   datasource:
     druid:
       driver-class-name: ${spring.datasource.druid.driver-class-name}
       url: ${spring.datasource.druid.url}
       username: ${spring.datasource.druid.username}
       password: ${spring.datasource.druid.password}
+  #Redis配置
   data:
     redis:
       host: ${spring.data.redis.host}
       port: ${spring.data.redis.port}
       database: ${spring.data.redis.database}
       password: ${spring.data.redis.password}
+  # 邮件配置
+  mail:
+    host: ${spring.mail.host}       # SMTP服务器地址（QQ邮箱的SMTP服务器）
+    port: ${spring.mail.port}               # SMTP端口（465是SSL加密端口，587是TLS端口）
+    username: ${spring.mail.username}   # 发件人邮箱
+    password: ${spring.mail.password}   # 邮箱授权码（不是登录密码）
+    protocol: ${spring.mail.protocol}         # 邮件协议（smtps是SSL加密的SMTP，smtp是普通协议）
+    properties:
+      mail.smtp.ssl.enable: false  # SSL开关（这里配置有问题，后面会说）
+
+
+# Mybatis配置
+mybatis:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.lgh.model.entity
+  configuration:
+    map-underscore-to-camel-case: true
 
 # knife4j配置
 springdoc:
@@ -44,13 +53,6 @@ springdoc:
 knife4j:
   enable: true
 
-
-# Mybatis配置
-mybatis:
-  mapper-locations: classpath*:mapper/**/*.xml
-  type-aliases-package: com.lgh.model.entity
-  configuration:
-    map-underscore-to-camel-case: true
 
 
 zl:
@@ -65,7 +67,7 @@ zl:
         - /web/logout
         - /web/email/send-code
         - /web/email/register
-        - /web/**
+#        - /web/**
         - /ws/**
         - /doc.html/**
         - /generator.html
@@ -91,7 +93,6 @@ zl:
   aliyun:
     access-key-id: ${zl.aliyun.access-key-id}
     access-key-secret: ${zl.aliyun.access-key-secret}
-
 
 
 

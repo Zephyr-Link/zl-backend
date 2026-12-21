@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
@@ -25,7 +26,8 @@ public class AgentController {
       * @return
       */
      @GetMapping(value = "/chat/sse", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-     public Flux<String> doChatWithLoveAppSSE(String message, String chatId) {
+     public Flux<String> doChatWithLoveAppSSE(@RequestParam("message") String message, String chatId) {
+         message="hello";
          return agentHandler.doChatByStream(message, chatId);
      }
 

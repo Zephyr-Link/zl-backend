@@ -5,7 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 
-@SpringBootApplication(scanBasePackages = {"com.zl.*"})
+@SpringBootApplication(scanBasePackages = {"com.zl.*","com.zl.agent"})
 @MapperScan("com.zl.**.mapper")
 public class ZLBasicApplication {
 
