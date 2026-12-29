@@ -11,11 +11,23 @@
     <artifactId>zl-xxl-job</artifactId>
 
     <dependencies>
-        <!-- xxl-job-core -->
+        <!-- xxl-job-core：排除其声明的 netty-codec-http 4.2.4.Final，
+             统一回退到 Spring Boot 管理的 netty 4.1.119.Final，
+             避免与 redisson / reactor-netty(WebClient) 的 netty 4.1.x 发生主版本冲突 -->
         <dependency>
             <groupId>com.xuxueli</groupId>
             <artifactId>xxl-job-core</artifactId>
-            <version>3.2.0</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>io.netty</groupId>
+                    <artifactId>netty-codec-http</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- 补齐 xxl-job 嵌入式服务器所需的 netty-codec-http（版本由 Spring Boot 管理） -->
+        <dependency>
+            <groupId>io.netty</groupId>
+            <artifactId>netty-codec-http</artifactId>
         </dependency>
 
         <dependency>

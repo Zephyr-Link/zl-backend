@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.zl</groupId>
+        <artifactId>zl-basic-backend</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>zl-starters</artifactId>
+    <name>zl-starters</name>
+    <description>全部 Starter 聚合父模块：统一管理可独立启停的能力单元（Web/Security/Data/Cache/Observability 等）</description>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>zl-web-starter</module>
+        <module>zl-cache-starter</module>
+        <module>zl-data-starter</module>
+        <module>zl-security-starter</module>
+        <module>zl-observability-starter</module>
+        <module>zl-common-log</module>
+        <module>zl-common-sensitive</module>
+        <module>zl-common-idempotent</module>
+        <module>zl-file-starter</module>
+        <module>zl-websocket</module>
+    </modules>
+
+    <dependencies>
+        <!-- 各 starter 统一的上下文测试基线（ApplicationContextRunner） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

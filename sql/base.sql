@@ -75,7 +75,8 @@ CREATE TABLE `sys_user` (
 
 LOCK TABLES `sys_user` WRITE;
 /*!40000 ALTER TABLE `sys_user` DISABLE KEYS */;
-INSERT INTO `sys_user` VALUES (1,'lgh','$2a$10$1a9QbQQG3DnnDhSoD28D7.d4ZXsbatJ/6gCkVRB.M5k/Nfz2XxPA2','','',0,NULL,NULL,NULL,'2026-01-04 16:50:54','2026-01-04 16:50:54',NULL),(6,'aaa','$2a$10$sXhxxuc4vxidwxrTsq7Xjuke.np0MiHgHQooZ0WePaelRyBI.VJ6u','','3828613709@qq.com',0,NULL,NULL,NULL,'2026-02-22 00:08:41','2026-02-22 17:48:45',NULL);
+-- 出于安全考虑，不再随脚本内置任何默认账号或真实用户数据。
+-- 首次启动后由初始化流程/运维按需创建管理员，并强制修改初始密码。
 /*!40000 ALTER TABLE `sys_user` ENABLE KEYS */;
 UNLOCK TABLES;
 

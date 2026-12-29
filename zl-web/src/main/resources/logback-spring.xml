@@ -13,9 +13,9 @@
     <property name="LOG_TOTAL_SIZE_CAP" value="50GB"/>   <!-- 总日志大小上限 -->
 
     <!-- 通用日志格式 -->
-    <property name="LOG_PATTERN_DEFAULT" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{60} - [%method,%line] - %msg%n"/>
+    <property name="LOG_PATTERN_DEFAULT" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId}] %-5level %logger{60} - [%method,%line] - %msg%n"/>
     <!-- 访问日志简化格式 -->
-    <property name="LOG_PATTERN_ACCESS" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{30} - %msg%n"/>
+    <property name="LOG_PATTERN_ACCESS" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId}] %-5level %logger{30} - %msg%n"/>
 
     <!-- 2. 控制台输出（仅开发/测试环境生效） -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">

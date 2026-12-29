@@ -1,0 +1,53 @@
+# ============================================================
+# 测试环境配置（CI / 自动化测试）
+# 激活方式：SPRING_PROFILES_ACTIVE=test
+# 说明：
+#   1. 不落任何真实凭据，连接信息全部通过 ZL_* 环境变量注入；
+#   2. 默认指向本地/容器化测试实例，便于 Testcontainers 动态端口覆盖；
+#   3. 关闭生产不相关的文档与外部能力，保证测试稳定、快速。
+# ============================================================
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  datasource:
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: ${ZL_DB_URL:jdbc:mysql://localhost:3306/zl-basic-test?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true}
+      username: ${ZL_DB_USERNAME:root}
+      password: ${ZL_DB_PASSWORD:}
+  data:
+    redis:
+      database: ${ZL_REDIS_DATABASE:1}
+      host: ${ZL_REDIS_HOST:localhost}
+      port: ${ZL_REDIS_PORT:6379}
+      password: ${ZL_REDIS_PASSWORD:}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+
+# 测试环境默认关闭接口文档
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+knife4j:
+  enable: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+zl:
+  framework:
+    security:
+      origins:
+        - ${ZL_CORS_ORIGINS:http://localhost:5173}

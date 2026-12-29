@@ -7,8 +7,9 @@ import java.util.List;
 public interface RoleService {
     /**
      * 根据用户id获取角色列表
+     * 
      * @param id
      * @return
      */
-    List<Role> getRoleListByUserId(String id);
+    List<Role> getRoleListByUserId(Long id);
 }

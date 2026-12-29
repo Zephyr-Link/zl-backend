@@ -23,31 +23,28 @@
         <java.version>17</java.version>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
-        <spring-boot.version>3.4.5</spring-boot.version>
-        <mybatis-spring-boot.version>3.0.4</mybatis-spring-boot.version>
-        <druid.version>1.2.24</druid.version>
-        <mysql.version>8.3.0</mysql.version>
-        <pagehelper.boot.version>2.1.0</pagehelper.boot.version>
-        <fastjson.version>2.0.53</fastjson.version>
-        <jackson.version>2.18.0</jackson.version>
-        <jwt.version>0.12.6</jwt.version>
-        <knife4j.version>4.5.0</knife4j.version>
-        <lombok>1.18.34</lombok>
-        <hutool.version>5.8.0.M3</hutool.version>
-        <httpUtils>4.5.13</httpUtils>
-        <javax.annotation>1.3.2</javax.annotation>
-        <easyexcel>3.3.2</easyexcel>
-        <bcprov-jdk15on>1.70</bcprov-jdk15on>
+        <!-- 由 zl-springai 引用，后续统一 AI 版本时收敛进 BOM -->
         <spring-ai.version>1.0.0-M6</spring-ai.version>
-        <redission.version>3.13.6</redission.version>
-        <alibaba-ttl.version>2.14.2</alibaba-ttl.version>
+        <!--
+          Spring Boot 版本覆盖惯例（仅对 spring-boot-dependencies 中“直接声明”的条目生效）：
+          snakeyaml / gson 是 spring-boot-dependencies 里的直接条目（<version>${xxx.version}</version>），
+          故用同名属性覆盖即可生效；
+          jackson-bom / groovy-bom 是 import 型 BOM，属性覆盖不会重新插值，
+          需在 zl-dependencies 中嵌套 import 覆盖（已处理）。
+        -->
+        <!-- snakeyaml 升级到 2.4：jackson-dataformat-yaml 2.19.0 需要 2.4 -->
+        <snakeyaml.version>2.4</snakeyaml.version>
+        <!-- gson 升级到 2.13.1：xxl-job-core 3.2.0 声明 2.13.1，覆盖 Spring Boot 默认 2.11.0 -->
+        <gson.version>2.13.1</gson.version>
     </properties>
 
 
     <modules>
+        <module>zl-dependencies</module>
+        <module>zl-core</module>
         <module>zl-common</module>
-        <module>zl-common-core</module>
         <module>zl-model</module>
+        <module>zl-starters</module>
         <module>zl-web</module>
         <module>zl-extend</module>
         <module>zl-security</module>
@@ -58,146 +55,65 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- spring-boot -->
+            <!--
+              统一版本基线：所有三方与内部模块版本均收敛到 zl-dependencies BOM，
+              后续新增模块/Starter 一律通过 BOM 管理，禁止在子模块中硬编码版本。
+            -->
             <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-dependencies</artifactId>
-                <version>${spring-boot.version}</version>
+                <groupId>com.zl</groupId>
+                <artifactId>zl-dependencies</artifactId>
+                <version>${zl.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <dependency>
-                <groupId>javax.annotation</groupId>
-                <artifactId>javax.annotation-api</artifactId>
-                <version>${javax.annotation}</version>
-                <scope>provided</scope>
-            </dependency>
-
-            <!-- mybatis -->
-            <dependency>
-                <groupId>org.mybatis.spring.boot</groupId>
-                <artifactId>mybatis-spring-boot-starter</artifactId>
-                <version>${mybatis-spring-boot.version}</version>
-            </dependency>
-
-            <!-- Mysql驱动包 -->
-            <dependency>
-                <groupId>com.mysql</groupId>
-                <artifactId>mysql-connector-j</artifactId>
-                <version>${mysql.version}</version>
-            </dependency>
-            <!-- 阿里数据库连接池 -->
-            <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>druid-spring-boot-3-starter</artifactId>
-                <version>${druid.version}</version>
-            </dependency>
-
-            <!-- pagehelper 分页插件 -->
-            <dependency>
-                <groupId>com.github.pagehelper</groupId>
-                <artifactId>pagehelper-spring-boot-starter</artifactId>
-                <version>${pagehelper.boot.version}</version>
-            </dependency>
-            <!-- 阿里JSON解析器 -->
-            <dependency>
-                <groupId>com.alibaba.fastjson2</groupId>
-                <artifactId>fastjson2</artifactId>
-                <version>${fastjson.version}</version>
-            </dependency>
-            <!-- Jackson JSON解析器 -->
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-annotations</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-
-            <!--Lombok-->
-            <dependency>
-                <groupId>org.projectlombok</groupId>
-                <artifactId>lombok</artifactId>
-                <version>${lombok}</version>
-            </dependency>
-            <!-- JWT Token生成与解析-->
-            <dependency>
-                <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt-api</artifactId>
-                <version>${jwt.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt-impl</artifactId>
-                <version>${jwt.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt-jackson</artifactId>
-                <version>${jwt.version}</version>
-            </dependency>
-
-            <!-- knife4j -->
-            <dependency>
-                <groupId>com.github.xiaoymin</groupId>
-                <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
-                <version>${knife4j.version}</version>
-<!--                 <exclusions>-->
-<!--                     <exclusion>-->
-<!--                         <groupId>org.springdoc</groupId>-->
-<!--                         <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>-->
-<!--                     </exclusion>-->
-<!--                 </exclusions>-->
-            </dependency>
-
-
-            <!--hutool工具包-->
-            <dependency>
-                <groupId>cn.hutool</groupId>
-                <artifactId>hutool-all</artifactId>
-                <version>${hutool.version}</version>
-            </dependency>
-
-
-            <!-- HTTP工具类 -->
-            <dependency>
-                <groupId>org.apache.httpcomponents</groupId>
-                <artifactId>httpclient</artifactId>
-                <version>${httpUtils}</version>
-            </dependency>
-
-            <!--  excel处理工具-->
-            <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>easyexcel</artifactId>
-                <version>${easyexcel}</version>
-            </dependency>
-
-            <!--AES 加密实现-->
-            <dependency>
-                <groupId>org.bouncycastle</groupId>
-                <artifactId>bcprov-jdk15on</artifactId>
-                <version>${bcprov-jdk15on}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.redisson</groupId>
-                <artifactId>redisson</artifactId>
-                <version>${redission.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>transmittable-thread-local</artifactId>
-                <version>${alibaba-ttl.version}</version>
-            </dependency>
-
         </dependencies>
-
-
-
     </dependencyManagement>
 
 
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- 统一编译器配置：Java 17 + -parameters（保留参数名，供反射/校验使用） -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <release>${java.version}</release>
+                        <parameters>true</parameters>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
 
-
-
-
+        <plugins>
+            <!-- 工程化门禁：约束 Java/Maven 版本，禁止子模块重复声明冲突版本，依赖版本收敛 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>enforce-project-conventions</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[17,)</version>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[3.9,)</version>
+                                </requireMavenVersion>
+                                <banDuplicatePomDependencyVersions/>
+                                <requireUpperBoundDeps/>
+                                <dependencyConvergence/>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>

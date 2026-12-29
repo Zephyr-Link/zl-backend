@@ -1,0 +1,67 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.zl</groupId>
+        <artifactId>zl-starters</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>zl-security-starter</artifactId>
+    <name>zl-security-starter</name>
+    <description>认证授权 Starter：JWT/刷新/吊销、RBAC、方法级权限、登录限流、验证码、密码策略</description>
+
+    <dependencies>
+        <!-- 零依赖核心模块 -->
+        <dependency>
+            <groupId>com.zl</groupId>
+            <artifactId>zl-core</artifactId>
+        </dependency>
+        <!-- 公共工具与模型 -->
+        <dependency>
+            <groupId>com.zl</groupId>
+            <artifactId>zl-common</artifactId>
+        </dependency>
+        <!-- Web 契约（依赖方向 sec -> web） -->
+        <dependency>
+            <groupId>com.zl</groupId>
+            <artifactId>zl-web-starter</artifactId>
+        </dependency>
+        <!-- 缓存能力（JWT 令牌存 Redis，依赖方向 sec -> cache） -->
+        <dependency>
+            <groupId>com.zl</groupId>
+            <artifactId>zl-cache-starter</artifactId>
+        </dependency>
+        <!-- Spring Security -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <!-- 自动配置 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <!-- 工具包（AntPathMatcher 等） -->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+        <!-- 安全回归测试（MockMvc 应用 SecurityFilterChain） -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>

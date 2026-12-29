@@ -1,0 +1,46 @@
+# ============================================================
+# 预发布（staging）环境配置
+# 激活方式：SPRING_PROFILES_ACTIVE=staging
+# 说明：
+#   1. 与生产保持同等安全基线（密钥全部来自环境变量 / Secret）；
+#   2. 可选择性开放接口文档，便于上线前联调验证（通过 ZL_STAGING_DOCS 控制）；
+#   3. Actuator 仅暴露 health/info。
+# ============================================================
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+
+# 预发布默认关闭文档，按需通过环境变量开启联调
+springdoc:
+  api-docs:
+    enabled: ${ZL_STAGING_DOCS:false}
+  swagger-ui:
+    enabled: ${ZL_STAGING_DOCS:false}
+
+knife4j:
+  enable: ${ZL_STAGING_DOCS:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+zl:
+  framework:
+    security:
+      origins:
+        - ${ZL_CORS_ORIGINS:}

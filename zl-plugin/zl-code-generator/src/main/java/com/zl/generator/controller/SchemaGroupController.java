@@ -7,12 +7,13 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 /**
- * 数据模型分组控制器
+ * 数据模型分组控制器（仅 dev 环境启用）
  *
  * @author GuihaoLv
  * @date 2026-01-23
@@ -21,6 +22,7 @@ import java.util.List;
 @RequestMapping("/generator/schemaGroup")
 @Tag(name = "模型分组管理", description = "模型分组管理接口")
 @Slf4j
+@Profile("dev")
 public class SchemaGroupController {
 
     @Autowired

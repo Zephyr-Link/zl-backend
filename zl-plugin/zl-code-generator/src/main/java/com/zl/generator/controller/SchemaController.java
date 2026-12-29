@@ -7,13 +7,15 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
 
- /**
- * 数据模型控制器
+/**
+ * 数据模型控制器（仅 dev 环境启用）
+ * 
  * @author GuihaoLv
  * @date 2026-01-23
  */
@@ -21,6 +23,7 @@ import java.util.Map;
 @RequestMapping("/generator/schema")
 @Tag(name = "数据模型管理", description = "数据模型管理接口")
 @Slf4j
+@Profile("dev")
 public class SchemaController {
 
     @Autowired
@@ -138,8 +141,8 @@ public class SchemaController {
     @Operation(summary = "导入数据库表")
     public Result<Boolean> importTable(@RequestBody Map<String, Object> params) {
         String tableName = (String) params.get("tableName");
-        Long schemaGroupId = params.get("schemaGroupId") != null ?
-                Long.valueOf(params.get("schemaGroupId").toString()) : 1L;
+        Long schemaGroupId = params.get("schemaGroupId") != null ? Long.valueOf(params.get("schemaGroupId").toString())
+                : 1L;
         Boolean flag = schemaService.importTable(tableName, schemaGroupId);
         return Result.success(flag);
     }

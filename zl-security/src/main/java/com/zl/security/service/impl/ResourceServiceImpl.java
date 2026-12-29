@@ -7,12 +7,12 @@ import com.zl.security.mapper.ResourceMapper;
 import com.zl.security.mapper.RoleMapper;
 import com.zl.security.service.ResourceService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
-@Service
 public class ResourceServiceImpl implements ResourceService {
     @Autowired
     private ResourceMapper resourceMapper;
@@ -20,24 +20,22 @@ public class ResourceServiceImpl implements ResourceService {
     private RoleMapper roleMapper;
 
     /**
-     *  根据用户id获取资源列表
-     * @param id
+     * 根据用户id获取资源列表
+     * 
+     * @param userId
      * @return
      */
-    public List<Resource> getResourceListByUserId(String id) {
-        Long userId=Long.parseLong(id);
-        List<Role> roles=roleMapper.getRoleListByUserId(userId);
-        List<Resource> resourceList=new ArrayList<>();
+    @Override
+    public List<Resource> getResourceListByUserId(Long userId) {
+        List<Role> roles = roleMapper.getRoleListByUserId(userId);
+        // 使用 LinkedHashMap 按资源 id 去重，避免原 contains 造成的 O(n²) 比较
+        Map<Long, Resource> resourceMap = new LinkedHashMap<>();
         for (Role role : roles) {
-            Long roleId=role.getId();
-            List<Resource> resources=resourceMapper.getResourceByRoleId(roleId);
-            //去重
+            List<Resource> resources = resourceMapper.getResourceByRoleId(role.getId());
             for (Resource resource : resources) {
-                if (!resourceList.contains(resource)) {
-                    resourceList.add(resource);
-                }
+                resourceMap.putIfAbsent(resource.getId(), resource);
             }
         }
-        return resourceList;
+        return new ArrayList<>(resourceMap.values());
     }
 }

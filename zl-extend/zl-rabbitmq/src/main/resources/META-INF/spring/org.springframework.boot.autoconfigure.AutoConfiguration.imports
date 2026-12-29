@@ -1,0 +1,3 @@
+com.zl.rabbitmq.config.DirectConfig
+com.zl.rabbitmq.config.ErrorMessageConfig
+com.zl.rabbitmq.config.RabbitComponentAutoConfiguration

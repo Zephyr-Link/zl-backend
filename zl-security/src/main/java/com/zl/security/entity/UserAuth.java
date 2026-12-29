@@ -11,15 +11,16 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
 
- /**
+/**
  * 自定认证用户
+ * 
  * @GuihaoLv
  */
 @Data
 @NoArgsConstructor
 public class UserAuth implements UserDetails {
 
-    private String id;
+    private Long id;
 
     /**
      * 用户账号
@@ -30,36 +31,33 @@ public class UserAuth implements UserDetails {
      * 密码
      */
     private String password;
-     /**
-      * 权限内置
-      */
-     private Collection<SimpleGrantedAuthority> authorities;
+    /**
+     * 权限内置
+     */
+    private Collection<SimpleGrantedAuthority> authorities;
 
+    /**
+     * 用户邮箱
+     */
+    private String email;
 
-     /**
-      * 用户邮箱
-      */
-     private String email;
+    /**
+     * 手机号码
+     */
+    private String phoneNumber;
 
+    /**
+     * 头像
+     */
+    private String avatar;
 
-     /**
-      * 手机号码
-      */
-     private String phoneNumber;
+    /**
+     * 创建者
+     */
+    private Long createBy;
 
-     /**
-      * 头像
-      */
-     private String avatar;
-
-
-     /**
-      * 创建者
-      */
-     private Long createBy;
-
-     /**
-
+    /**
+     * 
      * 创建时间
      */
     private LocalDateTime createTime;
@@ -79,20 +77,27 @@ public class UserAuth implements UserDetails {
      */
     private String remark;
 
-     private String dataState;
+    private String dataState;
+
+    /**
+     * 账号状态：0-正常，1-禁用（对应 sys_user.status）
+     */
+    private Integer status;
 
     public UserAuth(LoginVo userVo) {
-        this.setId(userVo.getId().toString());
+        this.setId(userVo.getId());
         this.setUsername(userVo.getUsername());
         this.setPassword(userVo.getPassword());
         this.setAvatar(userVo.getAvatar());
         if (!ObjectUtil.isEmpty(userVo.getResourcePaths())) {
             authorities = new ArrayList<>();
-            userVo.getResourcePaths().forEach(resourceRequestPath -> authorities.add(new SimpleGrantedAuthority(resourceRequestPath)));
+            userVo.getResourcePaths()
+                    .forEach(resourceRequestPath -> authorities.add(new SimpleGrantedAuthority(resourceRequestPath)));
         }
 
         this.setEmail(userVo.getEmail());
         this.setPhoneNumber(userVo.getPhoneNumber());
+        this.setStatus(userVo.getStatus());
         this.setCreateTime(userVo.getCreateTime());
         this.setCreateBy(userVo.getCreateBy());
         this.setUpdateTime(userVo.getUpdateTime());
@@ -133,6 +138,7 @@ public class UserAuth implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        // status == null 视为正常；1 表示禁用，禁止登录
+        return this.status == null || this.status == 0;
     }
 }

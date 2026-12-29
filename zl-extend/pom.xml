@@ -10,59 +10,13 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>zl-websocket</module>
-        <module>zl-netty</module>
-        <module>zl-file</module>
+        <module>zl-minio</module>
         <module>zl-oshi</module>
         <module>zl-agent</module>
         <module>zl-langchain4j</module>
         <module>zl-springai</module>
         <module>zl-rabbitmq</module>
-        <module>zl-emqx</module>
         <module>zl-xxl-job</module>
     </modules>
-
-
-    <properties>
-        <zl.version>1.0-SNAPSHOT</zl.version>
-        <netty>4.1.79.Final</netty>
-        <oshi.version>6.6.6</oshi.version>
-    </properties>
-
-
-
-    <dependencyManagement>
-        <dependencies>
-            <!--引入common模块-->
-            <dependency>
-                <groupId>com.zl</groupId>
-                <artifactId>zl-common</artifactId>
-                <version>${zl.version}</version>
-            </dependency>
-            <!-- netty -->
-            <dependency>
-                <groupId>io.netty</groupId>
-                <artifactId>netty-all</artifactId>
-                <version>${netty}</version>
-            </dependency>
-            <!-- 获取系统信息 -->
-            <dependency>
-                <groupId>com.github.oshi</groupId>
-                <artifactId>oshi-core</artifactId>
-                <version>${oshi.version}</version>
-            </dependency>
-            <!--引入framework模块-->
-            <dependency>
-                <groupId>com.zl</groupId>
-                <artifactId>zl-framework</artifactId>
-                <version>${zl.version}</version>
-            </dependency>
-
-
-
-        </dependencies>
-
-    </dependencyManagement>
-
 
 </project>

@@ -11,25 +11,29 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisCallback;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.*;
 
- /**
- * 运维监测相关接口
+/**
+ * 运维监测相关接口（仅管理员可访问，避免泄露服务器/Redis 敏感信息）
+ * 
  * @Author GuihaoLv
  */
 @RestController
 @RequestMapping("/web/monitor")
 @Slf4j
 @Tag(name = "运维监测相关接口")
+@PreAuthorize("hasRole('ADMIN')")
 public class MonitorController {
     @Autowired
     private StringRedisTemplate redisTemplate;
 
     /**
      * 实时IP地址监测接口及IP解析地址
+     * 
      * @param request HttpServletRequest
      * @return IP和归属地信息
      */
@@ -46,9 +50,9 @@ public class MonitorController {
         return Result.success(result);
     }
 
-
     /**
      * 获取缓存监控信息
+     * 
      * @return
      * @throws Exception
      */
@@ -56,23 +60,23 @@ public class MonitorController {
     @Operation(summary = "获取缓存监控信息")
     public Result getInfo() throws Exception {
         Map<String, Object> result = new HashMap<>(3);
-        //获取 Redis 服务器信息（如版本、内存使用等）
+        // 获取 Redis 服务器信息（如版本、内存使用等）
         Properties info = (Properties) redisTemplate
                 .execute((RedisCallback<Object>) connection -> connection.commands().info());
-        //获取 Redis 命令统计信息（如每个命令的调用次数）
+        // 获取 Redis 命令统计信息（如每个命令的调用次数）
         Properties commandStats = (Properties) redisTemplate
                 .execute((RedisCallback<Object>) connection -> connection.commands().info("commandstats"));
-        //获取当前数据库的键总数
+        // 获取当前数据库的键总数
         Object dbSize = redisTemplate.execute((RedisCallback<Object>) connection -> connection.commands().dbSize());
         result.put("info", info);
         result.put("dbSize", dbSize);
-        //将 commandstats 的原始数据转换为前端友好的格式。
+        // 将 commandstats 的原始数据转换为前端友好的格式。
         List<Map<String, String>> pieList = new ArrayList<>();
         commandStats.stringPropertyNames().forEach(key -> {
             Map<String, String> data = new HashMap<>(2);
             String property = commandStats.getProperty(key);
-            //data.put("name", StringUtils.removeStart(key, "cmdstat_"));
-            //data.put("value", StringUtils.substringBetween(property, "calls=", ",usec"));
+            // data.put("name", StringUtils.removeStart(key, "cmdstat_"));
+            // data.put("value", StringUtils.substringBetween(property, "calls=", ",usec"));
             // 替代 StringUtils.removeStart(key, "cmdstat_")
             String name = key.startsWith("cmdstat_")
                     ? key.substring("cmdstat_".length())
@@ -96,9 +100,9 @@ public class MonitorController {
         return Result.success(result);
     }
 
-
-     /**
+    /**
      * 获取服务器监控信息
+     * 
      * @return
      * @throws Exception
      */
@@ -109,7 +113,5 @@ public class MonitorController {
         server.copyTo(); // 采集系统信息
         return Result.success(server);
     }
-
-
 
 }

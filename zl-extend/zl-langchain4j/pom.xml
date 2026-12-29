@@ -20,12 +20,10 @@
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-open-ai-spring-boot-starter</artifactId>
-            <version>1.0.1-beta6</version>
         </dependency>
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-spring-boot-starter</artifactId>
-            <version>1.0.1-beta6</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -34,17 +32,23 @@
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-reactor</artifactId>
-            <version>1.0.1-beta6</version>
         </dependency>
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-easy-rag</artifactId>
-            <version>1.0.1-beta6</version>
+            <!-- 排除 Tika 解析器：其传递的 Tika 3.0 会引入 POI 5.x / PDFBox 3.x，
+                 与 zl-model(easyexcel → POI 4.1.2) 及 zl-framework(pdfbox 2.0.30) 冲突。
+                 本项目 PDF 解析统一使用 langchain4j-document-parser-apache-pdfbox。 -->
+            <exclusions>
+                <exclusion>
+                    <groupId>dev.langchain4j</groupId>
+                    <artifactId>langchain4j-document-parser-apache-tika</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-document-parser-apache-pdfbox</artifactId>
-            <version>1.0.1-beta6</version>
         </dependency>
     </dependencies>
 

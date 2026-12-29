@@ -12,11 +12,15 @@
     <version>1.0-SNAPSHOT</version>
 
     <dependencies>
+        <!--  引入零依赖核心模块（Result/ErrorCode/异常/上下文/常量）  -->
+        <dependency>
+            <groupId>com.zl</groupId>
+            <artifactId>zl-core</artifactId>
+        </dependency>
         <!--  引入model模块   -->
         <dependency>
             <groupId>com.zl</groupId>
             <artifactId>zl-model</artifactId>
-            <version>1.0-SNAPSHOT</version>
         </dependency>
         <!-- SpringBoot相关依赖-->
         <dependency>
@@ -50,6 +54,12 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
+        <!-- 生成 spring-configuration-metadata.json 配置元数据（IDE 自动补全） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
         <!--工具包-->
         <dependency>
             <groupId>cn.hutool</groupId>
@@ -61,6 +71,15 @@
             <artifactId>fastjson2</artifactId>
         </dependency>
         <!-- 序列化和反序列化的处理-->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <!-- Spring Security Core：LoginUserPrincipal / UserUtil 需要 -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-core</artifactId>
+        </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
@@ -92,18 +111,15 @@
         <dependency>
             <groupId>eu.bitwalker</groupId>
             <artifactId>UserAgentUtils</artifactId>
-            <version>1.21</version>
         </dependency>
         <!--PDF导出-->
         <dependency>
             <groupId>com.itextpdf</groupId>
             <artifactId>itextpdf</artifactId>
-            <version>5.5.13.3</version>
         </dependency>
         <dependency>
             <groupId>com.itextpdf</groupId>
             <artifactId>itext-asian</artifactId>
-            <version>5.2.0</version>
         </dependency>
     </dependencies>
 

@@ -1,48 +1,58 @@
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
 spring:
+  application:
+    name: zl-backend
   profiles:
-    active: dev
-    include: file,extend  # 引入"file"环境的配置（即application-file.yml）
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+    include: file,extend  # 引入"file"与"extend"环境配置（application-file.yml / application-extend.yml）
   servlet:
     multipart:
       max-file-size: 10MB
       max-request-size: 100MB
-  main:
-    allow-circular-references: true
-  #数据库配置
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  # 数据库配置（敏感项全部走环境变量，仓库内不落明文）
   datasource:
     druid:
-      driver-class-name: ${spring.datasource.druid.driver-class-name}
-      url: ${spring.datasource.druid.url}
-      username: ${spring.datasource.druid.username}
-      password: ${spring.datasource.druid.password}
-  #Redis配置
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: ${ZL_DB_URL:jdbc:mysql://localhost:3306/zl-basic?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true}
+      username: ${ZL_DB_USERNAME:root}
+      password: ${ZL_DB_PASSWORD:}
+  # 数据库迁移（Flyway）：脚本位于 classpath:db/migration，空库一键迁移；
+  # baseline-on-migrate 兼容已有库（非空 schema 以 V1 为基线，跳过 V1 避免重复建表）
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+  # Redis配置
   data:
     redis:
-      host: ${spring.data.redis.host}
-      port: ${spring.data.redis.port}
-      database: ${spring.data.redis.database}
-      password: ${spring.data.redis.password}
-  # 邮件配置
+      host: ${ZL_REDIS_HOST:localhost}
+      port: ${ZL_REDIS_PORT:6379}
+      database: ${ZL_REDIS_DATABASE:0}
+      password: ${ZL_REDIS_PASSWORD:}
+  # 邮件配置（QQ 邮箱 SMTP）
   mail:
-    host: ${spring.mail.host}       # SMTP服务器地址（QQ邮箱的SMTP服务器）
-    port: ${spring.mail.port}               # SMTP端口（465是SSL加密端口，587是TLS端口）
-    username: ${spring.mail.username}   # 发件人邮箱
-    password: ${spring.mail.password}   # 邮箱授权码（不是登录密码）
-    protocol: ${spring.mail.protocol}         # 邮件协议（smtps是SSL加密的SMTP，smtp是普通协议）
+    host: ${ZL_MAIL_HOST:smtp.qq.com}
+    port: ${ZL_MAIL_PORT:465}
+    username: ${ZL_MAIL_USERNAME:}
+    password: ${ZL_MAIL_PASSWORD:}
+    protocol: ${ZL_MAIL_PROTOCOL:smtps}
     properties:
-      mail.smtp.ssl.enable: false  # SSL开关（这里配置有问题，后面会说）
-
+      mail.smtp.ssl.enable: false
 
 # Mybatis配置
 mybatis:
   mapper-locations: classpath*:mapper/**/*.xml
-  type-aliases-package: com.lgh.model.entity
+  type-aliases-package: com.zl.model.entity
   configuration:
     map-underscore-to-camel-case: true
 
-# knife4j配置
+# knife4j / OpenAPI 配置（生产环境应由配置关闭或加权限）
 springdoc:
   api-docs:
     path: /v3/api-docs
@@ -51,56 +61,46 @@ springdoc:
       paths-to-match: /**
       packages-to-scan: com.zl
 knife4j:
-  enable: true
-
-
+  enable: ${ZL_KNIFE4J_ENABLED:true}
 
 zl:
   framework:
-    #Security框架配置
+    # Security 框架配置
     security:
+      # 仅放行登录、注册、验证码、文档与健康检查；业务接口一律需要认证
       ignore-url:
-        - /resource/menus/**
-        - /resource/myButten/**
-        - /customer/**
         - /web/login
-        - /web/logout
+        - /web/refresh
         - /web/email/send-code
         - /web/email/register
-#        - /web/**
-        - /ws/**
         - /doc.html/**
-        - /generator.html
-        - /generator/**
-        - /*-swagger/**
-        - /swagger-resources/**
         - /v3/api-docs/**
         - /webjars/**
-        - /common/**
         - /swagger-ui/**
-      defaule-password: 123456
+        - /swagger-resources/**
+        - /actuator/health/**
+      # 跨域允许来源（明确列表，禁止 * 与 allowCredentials 组合）
+      origins:
+        - ${ZL_CORS_ORIGINS:http://localhost:5173}
 
-  # token配置
+  # Token 配置
   token:
     # 令牌自定义标识
     header: Authorization
-    # 令牌密钥
-    secret: abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz
-    # 令牌有效期（默认30分钟）
-    expireTime: 1800000
+    # 令牌密钥：必填，长度不低于 32 字节；未配置时启动失败（secure by default）
+    secret: ${ZL_JWT_SECRET:}
+    # 令牌有效期（默认 30 分钟）
+    expireTime: ${ZL_JWT_TTL:1800000}
 
-  #阿里云平台配置
+  # 阿里云平台配置（可选，未使用时留空）
   aliyun:
-    access-key-id: ${zl.aliyun.access-key-id}
-    access-key-secret: ${zl.aliyun.access-key-secret}
+    access-key-id: ${ZL_ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ZL_ALIYUN_ACCESS_KEY_SECRET:}
 
-
-
-
-#日志记录 - 详细配置请参考 logback-spring.xml
+# 日志记录 - 详细配置请参考 logback-spring.xml
 logging:
   config: classpath:logback-spring.xml
   level:
     root: INFO
     com:
-      zl: DEBUG
+      zl: INFO

@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +18,9 @@ import java.util.Map;
 
 /**
  * 代码生成控制器
+ *
+ * 安全约束：代码生成器属于开发期工具，仅 dev 环境启用，禁止暴露到生产环境。
+ *
  * @author GuihaoLv
  * @date 2026-01-23
  */
@@ -24,6 +28,7 @@ import java.util.Map;
 @RequestMapping("/generator/code")
 @Tag(name = "代码生成管理", description = "代码生成管理接口")
 @Slf4j
+@Profile("dev")
 public class CodeGenController {
 
     @Autowired

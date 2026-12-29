@@ -7,12 +7,14 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 /**
- * 模型字段控制器
+ * 模型字段控制器（仅 dev 环境启用）
+ * 
  * @author GuihaoLv
  * @date 2026-01-23
  */
@@ -20,6 +22,7 @@ import java.util.List;
 @RequestMapping("/generator/schemaField")
 @Tag(name = "模型字段管理", description = "模型字段管理接口")
 @Slf4j
+@Profile("dev")
 public class SchemaFieldController {
 
     @Autowired

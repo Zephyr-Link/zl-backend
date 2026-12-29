@@ -79,36 +79,12 @@ public class CodeGenServiceImpl implements CodeGenService {
 
     @Override
     public Map<String, Object> batchGenFrontendCode(CodeGenerateDto codeGenerateDto) {
-        // 前端代码生成通过外部命令执行
-        String workPath = codeGenerateDto.getWorkPath();
-        String previewCode = codeGenerateDto.getPreviewCode();
-
-        if (StrUtil.isBlank(workPath) || StrUtil.isBlank(previewCode)) {
-            throw new RuntimeException("前端项目路径和生成命令不能为空");
-        }
-
-        try {
-            ProcessBuilder pb = new ProcessBuilder();
-            pb.directory(new File(workPath));
-
-            if (System.getProperty("os.name").toLowerCase().contains("win")) {
-                pb.command("cmd", "/c", previewCode);
-            } else {
-                pb.command("sh", "-c", previewCode);
-            }
-
-            Process process = pb.start();
-            int exitCode = process.waitFor();
-
-            Map<String, Object> result = new HashMap<>();
-            result.put("success", exitCode == 0);
-            result.put("message", exitCode == 0 ? "前端代码生成成功" : "前端代码生成失败，退出码: " + exitCode);
-            return result;
-
-        } catch (Exception e) {
-            log.error("生成前端代码失败", e);
-            throw new RuntimeException("生成前端代码失败: " + e.getMessage());
-        }
+        // 安全约束：前端代码生成不再通过任意 shell 命令执行（原 ProcessBuilder 存在命令注入风险）。
+        // 请使用前端脚手架自身提供的 CLI/模板命令在本地生成，后端仅负责提供后端代码与元数据。
+        Map<String, Object> result = new HashMap<>();
+        result.put("success", false);
+        result.put("message", "前端代码生成已禁用（安全原因），请使用前端脚手架 CLI 在本地生成");
+        return result;
     }
 
     @Override
@@ -147,7 +123,8 @@ public class CodeGenServiceImpl implements CodeGenService {
 
                     // 设置功能名称（如果没有的话）
                     if (StrUtil.isBlank(detailTable.getFunctionName())) {
-                        detailTable.setFunctionName(detailTable.getName() != null ? detailTable.getName() : detailClassName);
+                        detailTable.setFunctionName(
+                                detailTable.getName() != null ? detailTable.getName() : detailClassName);
                     }
 
                     // 设置子表的主表信息
@@ -311,7 +288,8 @@ public class CodeGenServiceImpl implements CodeGenService {
 
                     // 设置功能名称（如果没有的话）
                     if (StrUtil.isBlank(detailTable.getFunctionName())) {
-                        detailTable.setFunctionName(detailTable.getName() != null ? detailTable.getName() : detailClassName);
+                        detailTable.setFunctionName(
+                                detailTable.getName() != null ? detailTable.getName() : detailClassName);
                     }
 
                     // 设置子表的主表信息
@@ -409,8 +387,7 @@ public class CodeGenServiceImpl implements CodeGenService {
 
         // BaseEntity中已有的字段，需要过滤掉（对应数据库字段名）
         Set<String> baseEntityFields = new HashSet<>(Arrays.asList(
-            "id", "create_time", "update_time", "create_by", "update_by", "remark", "status"
-        ));
+                "id", "create_time", "update_time", "create_by", "update_by", "remark", "status"));
 
         try (Connection conn = dataSource.getConnection()) {
             DatabaseMetaData metaData = conn.getMetaData();
@@ -470,7 +447,7 @@ public class CodeGenServiceImpl implements CodeGenService {
                     // 设置显示类型
                     if (primaryKeys.contains(columnName)) {
                         field.setHtmlType("input");
-                        field.setIsEdit("0");  // 主键不可编辑
+                        field.setIsEdit("0"); // 主键不可编辑
                     } else if (javaType.equals("Date") || javaType.equals("LocalDateTime")) {
                         field.setHtmlType("datetime");
                     } else if (javaType.equals("Integer")) {
@@ -552,9 +529,6 @@ public class CodeGenServiceImpl implements CodeGenService {
         String pascalCase = toPascalCase(str);
         return StrUtil.lowerFirst(pascalCase);
     }
-
-
-
 
     /**
      * 将表名转换为类名

@@ -1,0 +1,62 @@
+{
+    "properties": [
+        {
+            "name": "zl.token.secret",
+            "type": "java.lang.String",
+            "description": "JWT 令牌密钥，必填且长度不低于 32 字节，通过环境变量 ZL_JWT_SECRET 注入，缺失时启动失败（secure by default）。",
+            "defaultValue": ""
+        },
+        {
+            "name": "zl.token.expire-time",
+            "type": "java.lang.Long",
+            "description": "access token 有效期（毫秒），默认 30 分钟。",
+            "defaultValue": "1800000"
+        },
+        {
+            "name": "zl.token.header",
+            "type": "java.lang.String",
+            "description": "令牌自定义请求头名称。",
+            "defaultValue": "Authorization"
+        },
+        {
+            "name": "zl.token.issuer",
+            "type": "java.lang.String",
+            "description": "JWT 签发方（issuer），解析时校验防止令牌被挪用到其它系统。",
+            "defaultValue": "zl"
+        },
+        {
+            "name": "zl.framework.security.ignore-url",
+            "type": "java.util.List<java.lang.String>",
+            "description": "安全框架放行白名单（无需认证的 URL 列表），仅放行登录、注册、验证码、文档与健康检查。"
+        },
+        {
+            "name": "zl.framework.security.origins",
+            "type": "java.util.List<java.lang.String>",
+            "description": "跨域允许来源白名单，明确列表，禁止 * 与 allowCredentials 组合。"
+        },
+        {
+            "name": "zl.ratelimit.enabled",
+            "type": "java.lang.Boolean",
+            "description": "限流能力总开关，默认开启。",
+            "defaultValue": "true"
+        },
+        {
+            "name": "zl.idempotent.enabled",
+            "type": "java.lang.Boolean",
+            "description": "幂等能力总开关，默认开启。",
+            "defaultValue": "true"
+        },
+        {
+            "name": "zl.idempotent.key-prefix",
+            "type": "java.lang.String",
+            "description": "防重提交 Redis key 前缀，默认沿用全局约定。",
+            "defaultValue": "global:repeat_submit:"
+        },
+        {
+            "name": "zl.sensitive.enabled",
+            "type": "java.lang.Boolean",
+            "description": "数据脱敏能力总开关，默认关闭（按需开启）。",
+            "defaultValue": "false"
+        }
+    ]
+}

@@ -13,7 +13,6 @@
         <dependency>
             <groupId>com.zl</groupId>
             <artifactId>zl-framework</artifactId>
-            <version>1.0-SNAPSHOT</version>
         </dependency>
 
         <!-- 邮件发送 -->
